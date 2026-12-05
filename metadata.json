@@ -1,0 +1,8 @@
+{
+  "name": "CineGate",
+  "description": "Pro-cinema Camera2 application with tiered Open Gate video, OpenGL ES 3.0 Log color pipeline, 3D LUT monitoring, manual exposure and focus controls, GPU scopes, and CinemaDNG RAW capture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

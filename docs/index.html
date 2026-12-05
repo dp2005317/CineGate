@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineGate — Pro Cinema Camera for Android</title>
+  <meta name="description" content="Download CineGate for Android. Open Gate video, real-time Log & 3D LUTs, manual Camera2 controls, pro scopes, and CinemaDNG RAW." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0C'/%3E%3Crect x='10' y='14' width='44' height='36' rx='6' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23EF4444'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --surface: #121217;
+      --surface-2: #181820;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-amber: rgba(245, 158, 11, 0.35);
+      --text: #f4f4f6;
+      --muted: #9a9aa6;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --red: #ef4444;
+      --cyan: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(245, 158, 11, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 20%, rgba(16, 185, 129, 0.08), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(10, 10, 12, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 1.08rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #09090b;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 14px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 30px rgba(245, 158, 11, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 36px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-cta {
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      border-radius: 9px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid var(--border-amber);
+      color: var(--amber);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 4.6vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .apk-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .apk-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* HUD Preview Card */
+    .hud-card {
+      background: linear-gradient(160deg, rgba(24, 24, 32, 0.92), rgba(12, 12, 16, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .chip.amber {
+      border-color: var(--border-amber);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .chip.emerald {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .viewfinder {
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 68% 36%, rgba(245, 158, 11, 0.25), transparent 46%),
+        radial-gradient(circle at 28% 70%, rgba(56, 189, 248, 0.2), transparent 50%),
+        linear-gradient(180deg, #161822, #0d0e14);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .guide-box {
+      position: absolute;
+      inset: 22% 8%;
+      border: 1px dashed rgba(255, 255, 255, 0.35);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .crosshair {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 18px;
+      height: 18px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .crosshair::before,
+    .crosshair::after {
+      content: "";
+      position: absolute;
+      background: rgba(245, 158, 11, 0.75);
+    }
+
+    .crosshair::before {
+      width: 18px;
+      height: 1px;
+      top: 50%;
+      left: 0;
+    }
+
+    .crosshair::after {
+      height: 18px;
+      width: 1px;
+      left: 50%;
+      top: 0;
+    }
+
+    .vf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      font-size: 0.72rem;
+      color: rgba(244, 244, 246, 0.88);
+    }
+
+    .hud-dials {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .dial {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .dial-label {
+      font-size: 0.64rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dial-val {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      color: var(--amber);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tier-badge {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .t1 { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+    .t2 { background: rgba(56, 189, 248, 0.16); color: var(--cyan); }
+    .t3 { background: var(--amber-soft); color: var(--amber); }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .step h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .notice-box {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+
+    .notice-box code {
+      color: var(--amber);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 44px;
+      }
+      .grid-3, .grid-2, .steps {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#141419" stroke="rgba(245,158,11,0.4)" stroke-width="2" />
+          <rect x="12" y="16" width="40" height="32" rx="6" stroke="#F59E0B" stroke-width="3" />
+          <circle cx="32" cy="32" r="10" stroke="#F59E0B" stroke-width="3" />
+          <circle cx="32" cy="32" r="3.5" fill="#EF4444" />
+        </svg>
+        <span>CINEGATE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#tiers">Hardware Tiers</a>
+        <a href="#features">Pro Tools</a>
+        <a href="#install">How to Install</a>
+      </nav>
+      <a class="btn-primary nav-cta" href="./CineGate-v1.0.apk" download="CineGate-v1.0.apk">
+        Download APK
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top: none;">
+      <div>
+        <div class="pill mono">
+          <span class="rec-dot"></span>
+          Android Pro-Cinema Camera • v1.0
+        </div>
+        <h1>Open Gate, Log &amp; CinemaDNG RAW on Android.</h1>
+        <p class="hero-sub">
+          Direct Camera2 manual control, OpenGL ES 3.0 Log &amp; 3D LUT monitoring, and a
+          tiered hardware capability engine built to run from flagship LEVEL_3 phones down
+          to mid-range LIMITED HAL devices.
+        </p>
+        <div class="hero-actions">
+          <a id="downloadBtn" class="btn-primary" href="./CineGate-v1.0.apk" download="CineGate-v1.0.apk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download CineGate APK
+          </a>
+          <a class="btn-secondary" href="#install">Install Instructions</a>
+        </div>
+        <div class="apk-meta mono">
+          <span>Android 7.0+ (API 24)</span>
+          <span>•</span>
+          <span>Package: com.aistudio.cinegate.vpxrkm</span>
+          <span>•</span>
+          <span>GLES 3.0 / Camera2</span>
+        </div>
+      </div>
+
+      <div class="hud-card" aria-label="CineGate HUD Preview">
+        <div class="hud-top mono">
+          <span class="chip amber">● OPEN GATE 4:3</span>
+          <span class="chip">24P • HEVC LOG</span>
+          <span class="chip emerald">NOMINAL</span>
+        </div>
+        <div class="viewfinder">
+          <div class="vf-row mono">
+            <span>RGB / LUMA</span>
+            <span>00:00:14:08</span>
+          </div>
+          <div class="guide-box"></div>
+          <div class="crosshair"></div>
+          <div class="vf-row mono">
+            <span>LUT: CINE-LOG → REC.709</span>
+            <span>48K STEREO</span>
+          </div>
+        </div>
+        <div class="hud-dials mono">
+          <div class="dial">
+            <div class="dial-label">Shutter</div>
+            <div class="dial-val">180° 1/48</div>
+          </div>
+          <div class="dial">
+            <div class="dial-label">ISO</div>
+            <div class="dial-val">400</div>
+          </div>
+          <div class="dial">
+            <div class="dial-label">WB</div>
+            <div class="dial-val">5600K</div>
+          </div>
+          <div class="dial">
+            <div class="dial-label">Focus</div>
+            <div class="dial-val" style="color: var(--emerald);">PEAK ON</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tiers">
+      <div class="section-head">
+        <div class="section-kicker mono">Adaptive Hardware Profiling</div>
+        <h2>Engineered for Every Android Camera HAL</h2>
+        <p class="section-desc">
+          On launch, CineGate inspects every lens with CameraCharacteristics and automatically
+          unlocks the highest cinema pipeline your device supports without crashing.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Flagship RAW <span class="tier-badge t1 mono">TIER 1</span></h3>
+          <p>
+            Unlocks uncompressed <code>RAW_SENSOR</code> CinemaDNG sequences via a lock-free
+            C++ NDK ring buffer, native 10-bit HLG/Log profiles, and full active-array Open Gate capture.
+          </p>
+        </article>
+        <article class="card">
+          <h3>10-Bit HEVC <span class="tier-badge t2 mono">TIER 2</span></h3>
+          <p>
+            Captures 10-bit H.265/HEVC high-bitrate streams with full 4:3 Open Gate readout,
+            full manual Camera2 exposure/focus overrides, and clean Log output.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Simulated Open Gate <span class="tier-badge t3 mono">TIER 3</span></h3>
+          <p>
+            Built for LIMITED HAL devices (such as Exynos &amp; MediaTek). Selects maximum 4:3
+            sensor resolution, disables OEM oversharpening, and applies a real-time GLES 3.0 Log curve.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <div class="section-kicker mono">Cinematography Suite</div>
+        <h2>Everything You Need on Set</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Full Manual Camera2 Controls</h3>
+          <p>
+            180° shutter angle lock or manual shutter increments, clamped ISO control, smooth
+            manual rack focus, Kelvin &amp; Tint white balance matrix, 24/25/30/60 fps, and toggleable OIS/EIS.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Real-Time 3D .cube LUTs &amp; GPU Scopes</h3>
+          <p>
+            Import standard <code>.cube</code> 3D LUTs for live monitoring without baking into your
+            Log recording, plus Sobel Focus Peaking, IRE False Color, Zebras, Anamorphic de-squeeze, and RGB/Luma Histogram.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Gallery-Ready High-Bitrate MP4 &amp; Audio</h3>
+          <p>
+            Hardware MediaCodec HEVC/H.264 recording with 0-based synchronized A/V timestamps,
+            48kHz stereo audio with preamp gain &amp; VU meters, and clean MediaStore metadata for instant Gallery editing.
+          </p>
+        </article>
+        <article class="card">
+          <h3>External USB-C SSD &amp; Telemetry Guard</h3>
+          <p>
+            Stream recordings directly to external USB-C SSDs via Android Storage Access Framework,
+            backed by live thermal, battery, storage, and frame-drop monitoring.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-head">
+        <div class="section-kicker mono">Direct Sideload Guide</div>
+        <h2>How to Install CineGate on Android</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num mono">1</div>
+          <h3>Download the APK</h3>
+          <p>Tap <strong>Download CineGate APK</strong> above on your Android phone to save <code>CineGate-v1.0.apk</code> to your Downloads folder.</p>
+        </div>
+        <div class="step">
+          <div class="step-num mono">2</div>
+          <h3>Allow Browser Installs</h3>
+          <p>Open the downloaded APK. If prompted, enable <strong>Allow from this source</strong> in Android's Install Unknown Apps settings.</p>
+        </div>
+        <div class="step">
+          <div class="step-num mono">3</div>
+          <h3>Launch &amp; Grant Access</h3>
+          <p>Install and open CineGate, then grant Camera and Microphone permissions so the hardware profiler can unlock your lenses.</p>
+        </div>
+      </div>
+
+      <div class="notice-box mono">
+        <strong>Site Owner Note:</strong> Export your APK from AI Studio's Settings menu, rename it to
+        <code>CineGate-v1.0.apk</code>, and place it inside this <code>docs/</code> folder before publishing
+        via GitHub Pages or Netlify Drop.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>CineGate Pro-Cinema Camera for Android</span>
+      <span class="mono">v1.0 • Direct Camera2 + OpenGL ES 3.0</span>
+    </div>
+  </footer>
+</body>
+</html>

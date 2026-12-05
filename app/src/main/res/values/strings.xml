@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">CineGate</string>
+    <string name="permission_camera_title">Cinema Sensor Access Required</string>
+    <string name="permission_camera_desc">CineGate requires direct Camera2 sensor and microphone access for Open Gate capture, manual exposure control, and stereo PCM audio monitoring.</string>
+    <string name="permission_grant_cta">Enable Camera &amp; Audio</string>
+    <string name="tier_1_badge">TIER 1 RAW</string>
+    <string name="tier_2_badge">TIER 2 10-BIT</string>
+    <string name="tier_3_badge">TIER 3 LOG-SIM</string>
+    <string name="open_gate_label">4:3 OPEN GATE</string>
+    <string name="widescreen_label">16:9 UHD</string>
+    <string name="settings_title">Cinema Rig Configuration</string>
+    <string name="hardware_profile_title">Camera2 Hardware Profiler</string>
+    <string name="storage_internal">INTERNAL</string>
+    <string name="storage_external_ssd">USB-C SSD</string>
+    <string name="cd_record_button">Start or stop video recording</string>
+    <string name="cd_settings_button">Open cinema settings</string>
+    <string name="cd_hardware_inspector">Inspect camera hardware capabilities</string>
+    <string name="cd_load_lut">Load 3D cube LUT file</string>
+    <string name="cd_select_storage">Select external USB-C SSD storage folder</string>
+    <string name="cd_switch_lens">Switch camera lens</string>
+    <string name="cd_close_sheet">Close panel</string>
+</resources>
