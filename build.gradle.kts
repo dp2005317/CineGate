@@ -6,3 +6,11 @@ plugins {
   alias(libs.plugins.secrets) apply false
   alias(libs.plugins.google.services) apply false
 }
+
+tasks.register<Copy>("syncGithubApk") {
+  dependsOn(":app:assembleDebug")
+  from(layout.projectDirectory.file("app/build/outputs/apk/debug/app-debug.apk"))
+  into(layout.projectDirectory.dir("releases"))
+  rename { "CineGate-v1.0.apk" }
+}
+

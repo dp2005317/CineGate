@@ -10,20 +10,16 @@
 
 ## Download
 
-### Option 1: Direct APK Download
-[![Download CineGate APK](https://img.shields.io/badge/Download_APK-CineGate_v1.0-F59E0B?style=for-the-badge&logo=android&logoColor=0A0A0C)](docs/CineGate-v1.0.apk)
+Click the button below to download **CineGate** directly from GitHub:
 
-*(You can also download from the **Releases** tab on the right side of this repository once uploaded.)*
+[![Download CineGate APK](https://img.shields.io/badge/Download_APK-CineGate_v1.0-F59E0B?style=for-the-badge&logo=android&logoColor=0A0A0C)](releases/CineGate-v1.0.apk?raw=true)
 
-### Option 2: Download Website (GitHub Pages)
-This repository includes a ready-to-host download website in [`docs/index.html`](docs/index.html). After pushing to GitHub:
-1. Export your APK from AI Studio's **Settings** menu, rename it to `CineGate-v1.0.apk`, and upload it into the `docs/` folder in GitHub (click **Add file → Upload files** inside `docs/`).
-2. Open your repository's **Settings → Pages**, set **Source** to **Deploy from a branch** → `main` → `/docs`, and click **Save**. Your download website and README download button will both serve `CineGate-v1.0.apk` directly.
+Or grab the file directly here: [`releases/CineGate-v1.0.apk`](releases/CineGate-v1.0.apk?raw=true)
 
 ### How to Install on Android
-1. Download `CineGate-v1.0.apk` on your Android phone (Android 7.0 / API 24 or higher).
-2. Tap the downloaded APK and allow **Install unknown apps** for your browser or file manager if prompted.
-3. Open **CineGate** and grant **Camera** and **Microphone** permissions so the hardware profiler can inspect your lenses.
+1. Tap **Download APK** above on your Android phone (Android 7.0 / API 24 or higher).
+2. Open the downloaded `CineGate-v1.0.apk` and enable **Install unknown apps** if prompted.
+3. Launch **CineGate** and grant **Camera** and **Microphone** permissions so the hardware profiler can unlock your lenses.
 
 ---
 
